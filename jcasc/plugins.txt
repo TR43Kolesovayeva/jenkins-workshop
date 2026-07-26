@@ -1,0 +1,6 @@
+configuration-as-code:latest
+workflow-aggregator:latest
+git:latest
+blueocean:latest
+terraform:latest
+aws-credentials:latest

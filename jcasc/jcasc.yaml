@@ -1,0 +1,25 @@
+jenkins:
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: ${JENKINS_ADMIN_ID}
+          password: ${JENKINS_ADMIN_PASSWORD}
+
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+tool:
+  terraform:
+    installations:
+      - name: "terraform-1.14.1"
+        properties:
+          - installSource:
+              installers:
+                - terraformInstaller:
+                    id: "1.14.1-linux-amd64"
+
+unclassified:
+  location:
+    url: http://${JENKINS_URL}/
