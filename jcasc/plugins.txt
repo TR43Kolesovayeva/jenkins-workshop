@@ -4,3 +4,4 @@ git:latest
 blueocean:latest
 terraform:latest
 aws-credentials:latest
+matrix-auth:latest

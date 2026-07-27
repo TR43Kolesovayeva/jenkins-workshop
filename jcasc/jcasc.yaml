@@ -6,9 +6,23 @@ jenkins:
         - id: ${JENKINS_ADMIN_ID}
           password: ${JENKINS_ADMIN_PASSWORD}
 
+        - id: developer
+          password: ${JENKINS_DEV_PASSWORD}
+
   authorizationStrategy:
-    loggedInUsersCanDoAnything:
-      allowAnonymousRead: false
+    projectMatrix:
+      entries:
+        - user:
+            name: ${JENKINS_ADMIN_ID}
+            permissions:
+              - Overall/Administer
+
+        - user:
+            name: developer
+            permissions:
+              - Overall/Read
+              - Job/Read
+              - Job/Build
 
 tool:
   terraform:
